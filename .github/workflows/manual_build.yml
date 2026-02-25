@@ -6,7 +6,7 @@ on:
       repo_url:
         description: '仓库链接'
         required: false
-        default: 'https://github.com/pthom/imgui_bundle'
+        default: 'pthom/imgui_bundle'
       version:
         description: '版本'
         required: false
@@ -16,9 +16,9 @@ on:
         required: false
         default: '3.10'
       system:
-        description: '系统平台'
+        description: '系统平台 (JSON数组格式，如: ["ubuntu-latest","macos-latest","windows-latest"])'
         required: false
-        default: 'win_amd64'
+        default: '["windows-latest"]'
       upload_artifacts:
         description: '上传工件'
         required: false
@@ -31,14 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        include:
-          - os: ubuntu-latest
-            system_name: manylinux
-          - os: macos-latest
-            system_name: macosx
-          - os: windows-latest
-            system_name: win_amd64
+        os: ${{ fromJson(inputs.system) }}
 
     steps:
     - name: Checkout code
